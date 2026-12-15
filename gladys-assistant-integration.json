@@ -4,176 +4,328 @@
   "name": "Bird Buddy",
   "description": {
     "en": "Bird Buddy smart bird feeder: battery, status, visitors and recent photos",
-    "fr": "Intégration Bird Buddy pour Gladys Assistant.",
-    "de": "Bird Buddy-Integration für Gladys Assistant.",
-    "es": "Integración de Bird Buddy para Gladys Assistant."
+    "fr": "Mangeoire connectée Bird Buddy : batterie, état, visiteurs et dernières photos",
+    "de": "Bird Buddy Futterhaus: Akku, Status, Besucher und aktuelle Fotos",
+    "es": "Comedero Bird Buddy: batería, estado, visitantes y últimas fotos"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-bird-buddy:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-bird-buddy/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the email and password of your Bird Buddy account. Bird Buddy has no local API: the data comes from its cloud. Use a dedicated account if you can.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte Bird Buddy. Il n'existe pas d'API locale : les données viennent du cloud Bird Buddy. Préférez un compte dédié.",
+        "de": "Melde dich mit E-Mail und Passwort deines Bird-Buddy-Kontos an. Es gibt keine lokale API: die Daten kommen aus der Bird-Buddy-Cloud. Nutze nach Möglichkeit ein eigenes Konto.",
+        "es": "Inicia sesión con el correo y la contraseña de tu cuenta Bird Buddy. No hay API local: los datos vienen de la nube de Bird Buddy. Usa una cuenta dedicada si puedes."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Bird Buddy account.",
+        "fr": "E-mail de votre compte Bird Buddy.",
+        "de": "E-Mail deines Bird-Buddy-Kontos.",
+        "es": "Correo de tu cuenta Bird Buddy."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "du@beispiel.de",
+        "es": "tu@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Bird Buddy account.",
+        "fr": "Mot de passe de votre compte Bird Buddy.",
+        "de": "Passwort deines Bird-Buddy-Kontos.",
+        "es": "Contraseña de tu cuenta Bird Buddy."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Bird Buddy cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Bird Buddy, en secondes (une minute minimum).",
+        "de": "Wie oft die Bird-Buddy-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Cada cuánto se lee la nube de Bird Buddy, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "low_battery_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwachen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The “Low battery” scene trigger fires when the battery falls to this level.",
+        "fr": "Le déclencheur de scène « Batterie faible » se déclenche à ce niveau.",
+        "de": "Der Szenen-Auslöser „Akku schwach“ wird bei diesem Wert ausgelöst.",
+        "es": "El disparador de escena «Batería baja» se activa a este nivel."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 100
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_visitor",
+      "label": {
+        "en": "New visitor",
+        "fr": "Nouveau visiteur",
+        "de": "Neuer Besucher",
+        "es": "Nuevo visitante"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A bird visited a feeder and Bird Buddy recognised it.",
+        "fr": "Un oiseau a visité une mangeoire et Bird Buddy l'a reconnu.",
+        "de": "Ein Vogel hat ein Futterhaus besucht und wurde erkannt.",
+        "es": "Un ave visitó un comedero y Bird Buddy lo reconoció."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Feeder",
+            "fr": "Mangeoire",
+            "de": "Futterhaus",
+            "es": "Comedero"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "species",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Species",
+            "fr": "Espèce",
+            "de": "Art",
+            "es": "Especie"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "low_battery",
+      "label": {
+        "en": "Low battery",
+        "fr": "Batterie faible",
+        "de": "Akku schwach",
+        "es": "Batería baja"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "A feeder battery fell to the configured threshold.",
+        "fr": "La batterie d'une mangeoire a atteint le seuil configuré.",
+        "de": "Der Akku eines Futterhauses hat die Schwelle erreicht.",
+        "es": "La batería de un comedero llegó al umbral configurado."
+      },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Feeder",
+            "fr": "Mangeoire",
+            "de": "Futterhaus",
+            "es": "Comedero"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "feeder_offline",
+      "label": {
+        "en": "Feeder offline",
+        "fr": "Mangeoire hors ligne",
+        "de": "Futterhaus offline",
+        "es": "Comedero sin conexión"
+      },
+      "description": {
+        "en": "A feeder is no longer reachable by Bird Buddy.",
+        "fr": "Une mangeoire n'est plus joignable par Bird Buddy.",
+        "de": "Ein Futterhaus ist für Bird Buddy nicht mehr erreichbar.",
+        "es": "Un comedero ya no es accesible para Bird Buddy."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Feeder",
+            "fr": "Mangeoire",
+            "de": "Futterhaus",
+            "es": "Comedero"
+          }
+        }
+      ],
+      "variables": []
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "refresh_feeder",
+      "label": {
+        "en": "Refresh a feeder",
+        "fr": "Actualiser une mangeoire",
+        "de": "Futterhaus aktualisieren",
+        "es": "Actualizar un comedero"
+      },
+      "description": {
+        "en": "Read the feeder now and return its battery, visitors and last species.",
+        "fr": "Lit la mangeoire maintenant : batterie, visiteurs et dernière espèce.",
+        "de": "Liest das Futterhaus jetzt: Akku, Besucher und letzte Art.",
+        "es": "Lee el comedero ahora: batería, visitantes y última especie."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Feeder",
+            "fr": "Mangeoire",
+            "de": "Futterhaus",
+            "es": "Comedero"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "online",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%, -1 if unknown)",
+            "fr": "Batterie (%, -1 si inconnue)",
+            "de": "Akku (%, -1 unbekannt)",
+            "es": "Batería (%, -1 si se desconoce)"
+          }
+        },
+        {
+          "key": "visitors_24h",
+          "type": "number",
+          "label": {
+            "en": "Visitors (24 h)",
+            "fr": "Visiteurs (24 h)",
+            "de": "Besucher (24 h)",
+            "es": "Visitas (24 h)"
+          }
+        },
+        {
+          "key": "last_visitor",
+          "type": "string",
+          "label": {
+            "en": "Last species",
+            "fr": "Dernière espèce",
+            "de": "Letzte Art",
+            "es": "Última especie"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "feeders_status",
+      "label": {
+        "en": "Bird feeders",
+        "fr": "Mangeoires",
+        "de": "Futterhäuser",
+        "es": "Comederos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery, visitors and connection of your Bird Buddy feeders.",
+        "fr": "Batterie, visiteurs et connexion de vos mangeoires Bird Buddy.",
+        "de": "Akku, Besucher und Verbindung deiner Bird-Buddy-Futterhäuser.",
+        "es": "Batería, visitantes y conexión de tus comederos Bird Buddy."
+      },
+      "icon": "feather",
+      "action_timeout_seconds": 30
     }
   ]
 }

@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Bird Buddy integration, created from the Gladys JavaScript template.
+- Feeders of a Bird Buddy account as Gladys devices: battery, charging, Wi-Fi signal, status, visitors over 24 hours, last species and last photo.
+- Scene triggers `new_visitor`, `low_battery` and `feeder_offline`, scene action `refresh_feeder`, dashboard widget `feeders_status`.
+- Configuration (email, password, refresh interval, low battery threshold) and a "Test the connection" button.
+- Descriptions and texts in English, French, German and Spanish.
+
+### Changed
+
+- Integration SDK checked: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-bird-buddy/commits/main

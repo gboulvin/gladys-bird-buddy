@@ -1,41 +1,37 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
+// Scene actions (manifest `scene_actions`), keyed by the manifest key;
+// index.js registers each with `gladys.onSceneAction`.
 //
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
-//
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// Scene TRIGGERS are the other direction: src/service.js fires them. A scene
+// action never fires a scene event itself (a scene bound to it would loop), so
+// it refreshes in `silent` mode.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { deviceExternalId } from './devices/feeder.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+/** Find the feeder behind a device external_id chosen in a `devices` field. */
+export function findFeeder(gladys, service, externalId) {
+  return service.feeders.find((feeder) => deviceExternalId(gladys, feeder.id) === externalId);
+}
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  // Read the feeder now and return what a scene needs to decide what to do.
+  async refresh_feeder(gladys, { fields, service }) {
+    logger.info(`Scene action refresh_feeder <- ${fields.device}`);
+    await service.refresh(gladys, { silent: true });
+    const feeder = findFeeder(gladys, service, fields.device);
+    if (!feeder) {
+      throw new Error('Unknown feeder.');
+    }
+    const last = service.visitsOf(feeder).find((visit) => visit.species);
+    return {
+      online: feeder.online,
+      battery: feeder.batteryPercent ?? -1,
+      visitors_24h: service.visitorsLast24h(feeder),
+      last_visitor: last?.species ?? '',
+    };
   },
 };

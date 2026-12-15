@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#e8f3e4"/>
+  <rect y="400" width="800" height="134" fill="#9ac28a"/>
+  <rect x="150" y="150" width="500" height="4" fill="#7a5a3a"/>
+  <!-- feeder -->
+  <rect x="540" y="210" width="110" height="120" rx="18" fill="#f2c14e"/>
+  <polygon points="520,215 595,160 670,215" fill="#c8553d"/>
+  <circle cx="595" cy="275" r="26" fill="#3d3d3d"/>
+  <circle cx="595" cy="275" r="12" fill="#e8f3e4"/>
+  <!-- bird -->
+  <ellipse cx="260" cy="300" rx="70" ry="52" fill="#d9822b"/>
+  <circle cx="320" cy="258" r="34" fill="#d9822b"/>
+  <ellipse cx="300" cy="320" rx="40" ry="28" fill="#f5e3c0"/>
+  <polygon points="350,255 382,265 350,275" fill="#f2c14e"/>
+  <circle cx="330" cy="250" r="6" fill="#1f1f1f"/>
+  <polygon points="190,300 120,280 130,330" fill="#a65a14"/>
+  <rect x="252" y="345" width="6" height="30" fill="#a65a14"/>
+  <rect x="274" y="345" width="6" height="30" fill="#a65a14"/>
+  <rect x="150" y="370" width="300" height="6" rx="3" fill="#7a5a3a"/>
+  <text x="400" y="95" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#2f4f2f">Bird Buddy</text>
+  <text x="400" y="460" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#2f4f2f">Gladys Assistant</text>
+</svg>
